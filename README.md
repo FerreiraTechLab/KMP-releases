@@ -53,6 +53,14 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 
 No Windows (PowerShell): `Get-FileHash KMP-Publisher-<versão>-windows-x64-setup.exe` e compare com a linha correspondente.
 
+A partir de dezembro de 2026, o `SHA256SUMS.txt` também vem assinado (`SHA256SUMS.txt.sig`) com a chave de releases do KMP, [`release-signing.pub`](release-signing.pub) neste repositório (impressão digital SHA-256 da chave: `4592090bb3023b4f…`). A assinatura prova que a lista de hashes veio do mantenedor, e não de quem tenha conseguido mexer nas releases:
+
+```bash
+openssl pkeyutl -verify -pubin -inkey release-signing.pub -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig
+```
+
+Precisa de OpenSSL 3. O Publisher, a partir da 0.3.13, faz essa conferência sozinho antes de se atualizar.
+
 ## Limitações conhecidas da alfa
 
 - Há um único nó público semeando o catálogo; se ele cair, os downloads seguem pelos consoles que já têm os jogos.
@@ -82,4 +90,4 @@ Builds are under [Releases](https://github.com/FerreiraTechLab/KMP-releases/rele
 
 After the first install, updates arrive in the apps themselves: from the Client menu (**Atualizar KMP**, since 0.2.55) and from the Publisher dashboard notice (since 0.3.9).
 
-Verify downloads with `sha256sum -c SHA256SUMS.txt --ignore-missing`. Report problems in [issues](https://github.com/FerreiraTechLab/KMP-releases/issues) with the app, version, system or firmware, and what happened.
+Verify downloads with `sha256sum -c SHA256SUMS.txt --ignore-missing`. Since December 2026, `SHA256SUMS.txt` is also signed (`SHA256SUMS.txt.sig`) with the KMP release key, [`release-signing.pub`](release-signing.pub); check it with `openssl pkeyutl -verify -pubin -inkey release-signing.pub -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig` (OpenSSL 3). The Publisher checks it by itself from 0.3.13 on. Report problems in [issues](https://github.com/FerreiraTechLab/KMP-releases/issues) with the app, version, system or firmware, and what happened.
